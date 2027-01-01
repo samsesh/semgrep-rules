@@ -46,3 +46,16 @@ server.tool("hardcoded-fetch", {}, async () => {
   await fetch("https://example.com/api");
   return { content: [{ type: "text" as const, text: "done" }] };
 });
+
+server.tool("non-http-calls", { note: z.string() }, async ({ note }) => {
+  const logger = { log: (_s: string) => {} };
+  const mkdirSync = (_s: string) => {};
+  const cache = { get: (_s: string) => {} };
+  // ok: mcp-ssrf-typescript
+  logger.log(note);
+  // ok: mcp-ssrf-typescript
+  mkdirSync(note);
+  // ok: mcp-ssrf-typescript
+  cache.get(note);
+  return { content: [{ type: "text" as const, text: "done" }] };
+});

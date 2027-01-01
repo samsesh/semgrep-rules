@@ -64,22 +64,202 @@ rules:
           - pattern: fetch($URL, ...)
           - focus-metavariable: $URL
       - patterns:
-          - pattern: $AXIOS($URL, ...)
+          - pattern: axios($URL, ...)
           - focus-metavariable: $URL
       - patterns:
-          - pattern: $AXIOS.get($URL, ...)
+          - pattern: axios.get($URL, ...)
           - focus-metavariable: $URL
       - patterns:
-          - pattern: $AXIOS.post($URL, ...)
+          - pattern: axios.post($URL, ...)
           - focus-metavariable: $URL
       - patterns:
-          - pattern: $AXIOS.put($URL, ...)
+          - pattern: axios.put($URL, ...)
           - focus-metavariable: $URL
       - patterns:
-          - pattern: $AXIOS.delete($URL, ...)
+          - pattern: axios.delete($URL, ...)
           - focus-metavariable: $URL
       - patterns:
-          - pattern: $AXIOS.patch($URL, ...)
+          - pattern: axios.patch($URL, ...)
+          - focus-metavariable: $URL
+      - patterns:
+          - pattern: |
+              const $CLIENT = require("axios")
+              ...
+              axios($URL, ...)
+          - focus-metavariable: $URL
+      - patterns:
+          - pattern: |
+              const $CLIENT = require("axios")
+              ...
+              axios.get($URL, ...)
+          - focus-metavariable: $URL
+      - patterns:
+          - pattern: |
+              const $CLIENT = require("axios")
+              ...
+              axios.post($URL, ...)
+          - focus-metavariable: $URL
+      - patterns:
+          - pattern: |
+              const $CLIENT = require("axios")
+              ...
+              axios.put($URL, ...)
+          - focus-metavariable: $URL
+      - patterns:
+          - pattern: |
+              const $CLIENT = require("axios")
+              ...
+              axios.delete($URL, ...)
+          - focus-metavariable: $URL
+      - patterns:
+          - pattern: |
+              const $CLIENT = require("axios")
+              ...
+              axios.patch($URL, ...)
+          - focus-metavariable: $URL
+      - patterns:
+          - pattern: |
+              import axios from "axios"
+              ...
+              axios($URL, ...)
+          - focus-metavariable: $URL
+      - patterns:
+          - pattern: |
+              import { axios } from "axios"
+              ...
+              axios($URL, ...)
+          - focus-metavariable: $URL
+      - patterns:
+          - pattern: |
+              import axios = require("axios")
+              ...
+              axios($URL, ...)
+          - focus-metavariable: $URL
+      - patterns:
+          - pattern: |
+              const $CLIENT = require("axios")
+              ...
+              $CLIENT($URL, ...)
+          - focus-metavariable: $URL
+      - patterns:
+          - pattern: |
+              import axios from "axios"
+              ...
+              axios.get($URL, ...)
+          - focus-metavariable: $URL
+      - patterns:
+          - pattern: |
+              import { axios } from "axios"
+              ...
+              axios.get($URL, ...)
+          - focus-metavariable: $URL
+      - patterns:
+          - pattern: |
+              import axios = require("axios")
+              ...
+              axios.get($URL, ...)
+          - focus-metavariable: $URL
+      - patterns:
+          - pattern: |
+              const $CLIENT = require("axios")
+              ...
+              $CLIENT.get($URL, ...)
+          - focus-metavariable: $URL
+      - patterns:
+          - pattern: |
+              import axios from "axios"
+              ...
+              axios.post($URL, ...)
+          - focus-metavariable: $URL
+      - patterns:
+          - pattern: |
+              import { axios } from "axios"
+              ...
+              axios.post($URL, ...)
+          - focus-metavariable: $URL
+      - patterns:
+          - pattern: |
+              import axios = require("axios")
+              ...
+              axios.post($URL, ...)
+          - focus-metavariable: $URL
+      - patterns:
+          - pattern: |
+              const $CLIENT = require("axios")
+              ...
+              $CLIENT.post($URL, ...)
+          - focus-metavariable: $URL
+      - patterns:
+          - pattern: |
+              import axios from "axios"
+              ...
+              axios.put($URL, ...)
+          - focus-metavariable: $URL
+      - patterns:
+          - pattern: |
+              import { axios } from "axios"
+              ...
+              axios.put($URL, ...)
+          - focus-metavariable: $URL
+      - patterns:
+          - pattern: |
+              import axios = require("axios")
+              ...
+              axios.put($URL, ...)
+          - focus-metavariable: $URL
+      - patterns:
+          - pattern: |
+              const $CLIENT = require("axios")
+              ...
+              $CLIENT.put($URL, ...)
+          - focus-metavariable: $URL
+      - patterns:
+          - pattern: |
+              import axios from "axios"
+              ...
+              axios.delete($URL, ...)
+          - focus-metavariable: $URL
+      - patterns:
+          - pattern: |
+              import { axios } from "axios"
+              ...
+              axios.delete($URL, ...)
+          - focus-metavariable: $URL
+      - patterns:
+          - pattern: |
+              import axios = require("axios")
+              ...
+              axios.delete($URL, ...)
+          - focus-metavariable: $URL
+      - patterns:
+          - pattern: |
+              const $CLIENT = require("axios")
+              ...
+              $CLIENT.delete($URL, ...)
+          - focus-metavariable: $URL
+      - patterns:
+          - pattern: |
+              import axios from "axios"
+              ...
+              axios.patch($URL, ...)
+          - focus-metavariable: $URL
+      - patterns:
+          - pattern: |
+              import { axios } from "axios"
+              ...
+              axios.patch($URL, ...)
+          - focus-metavariable: $URL
+      - patterns:
+          - pattern: |
+              import axios = require("axios")
+              ...
+              axios.patch($URL, ...)
+          - focus-metavariable: $URL
+      - patterns:
+          - pattern: |
+              const $CLIENT = require("axios")
+              ...
+              $CLIENT.patch($URL, ...)
           - focus-metavariable: $URL
     pattern-sanitizers:
       - pattern: z.parse(...)
