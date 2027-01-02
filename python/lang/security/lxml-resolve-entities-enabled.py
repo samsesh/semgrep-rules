@@ -1,5 +1,6 @@
 from lxml import etree
 import lxml.etree
+import lxml.etree as lx
 
 
 def bad_xmlparser(untrusted_xml: bytes):
@@ -12,6 +13,11 @@ def bad_qualified(untrusted_xml: bytes):
     # ruleid: lxml-resolve-entities-enabled
     parser = lxml.etree.XMLParser(encoding="utf-8", resolve_entities=True, no_network=False)
     return etree.fromstring(untrusted_xml, parser)
+
+
+def bad_alias():
+    # ruleid: lxml-resolve-entities-enabled
+    return lx.XMLParser(resolve_entities=True)
 
 
 def bad_pull_parser():

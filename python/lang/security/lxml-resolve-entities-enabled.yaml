@@ -28,7 +28,14 @@ rules:
   patterns:
   - pattern-either:
     - pattern: lxml.etree.$PARSER(..., resolve_entities=True, ...)
-    - pattern: etree.$PARSER(..., resolve_entities=True, ...)
+    - pattern: |
+        from lxml import etree
+        ...
+        etree.$PARSER(..., resolve_entities=True, ...)
+    - pattern: |
+        import lxml.etree as $ALIAS
+        ...
+        $ALIAS.$PARSER(..., resolve_entities=True, ...)
   - metavariable-regex:
       metavariable: $PARSER
       regex: ^(XMLParser|XMLPullParser|ETCompatXMLParser)$
